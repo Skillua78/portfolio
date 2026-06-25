@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilaal Ali | Computer Science Student</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0d1117;
+      --bg2:      #161b22;
+      --bg3:      #1c2128;
+      --border:   #30363d;
+      --text:     #e6edf3;
+      --muted:    #8b949e;
+      --accent:   #3b82f6;
+      --accent2:  #1d4ed8;
+      --green:    #3fb950;
+      --radius:   10px;
+      --max:      1100px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* ââ NAV âââââââââââââââââââââââââââââââââââââââââââ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(13, 17, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 1.1rem; font-weight: 700; color: var(--accent);
+      text-decoration: none; letter-spacing: -0.5px;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ââ HERO ââââââââââââââââââââââââââââââââââââââââââ */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(59,130,246,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 700px; position: relative; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(59,130,246,0.3);
+      color: var(--accent);
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 1px;
+      padding: 0.3rem 1rem; border-radius: 99px;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+    .hero-name {
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      font-weight: 800; letter-spacing: -2px; line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+    .hero-name span { color: var(--accent); }
+    .hero-title {
+      font-size: 1.2rem; color: var(--muted); margin-bottom: 1.5rem;
+    }
+    .hero-desc {
+      font-size: 1rem; color: var(--muted); max-width: 520px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.7rem 1.6rem; border-radius: var(--radius);
+      font-size: 0.9rem; font-weight: 600; text-decoration: none;
+      transition: all 0.2s; cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+    .btn-secondary {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+    .scroll-indicator {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+      color: var(--muted); font-size: 0.75rem;
+    }
+    .scroll-indicator .arrow {
+      width: 20px; height: 20px;
+      border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+      transform: rotate(45deg);
+      animation: bounce 1.5s ease infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: rotate(45deg) translateY(0); }
+      50% { transform: rotate(45deg) translateY(5px); }
+    }
+
+    /* ââ SECTIONS âââââââââââââââââââââââââââââââââââââââ */
+    section { padding: 5rem 2rem; }
+    .container { max-width: var(--max); margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 800; letter-spacing: -0.5px;
+      margin-bottom: 1rem;
+    }
+    .section-sub { color: var(--muted); max-width: 540px; margin-bottom: 3rem; }
+
+    /* ââ ABOUT ââââââââââââââââââââââââââââââââââââââââââ */
+    #about { background: var(--bg2); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; line-height: 1.8; }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    }
+    .stat-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem; text-align: center;
+    }
+    .stat-number {
+      font-size: 2rem; font-weight: 800; color: var(--accent);
+      display: block; line-height: 1;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; }
+
+    /* ââ SKILLS âââââââââââââââââââââââââââââââââââââââââ */
+    #skills { background: var(--bg); }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .skill-card-title {
+      font-weight: 700; margin-bottom: 1rem; color: var(--text);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .skill-card-title .icon { font-size: 1.2rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.2);
+      color: var(--accent); font-size: 0.8rem; padding: 0.2rem 0.7rem;
+      border-radius: 99px; font-family: 'Courier New', monospace;
+    }
+    .tag.gray {
+      background: rgba(139,148,158,0.1); border-color: rgba(139,148,158,0.2);
+      color: var(--muted);
+    }
+
+    /* ââ PROJECTS âââââââââââââââââââââââââââââââââââââââ */
+    #projects { background: var(--bg2); }
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.8rem;
+      display: flex; flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .project-card:hover::before { opacity: 1; }
+    .project-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      margin-bottom: 0.8rem;
+    }
+    .project-icon { font-size: 1.8rem; }
+    .project-links { display: flex; gap: 0.5rem; }
+    .project-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.8rem;
+      padding: 0.2rem 0.6rem; border: 1px solid var(--border);
+      border-radius: 6px; transition: all 0.2s;
+    }
+    .project-links a:hover { color: var(--accent); border-color: var(--accent); }
+    .project-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .project-desc { color: var(--muted); font-size: 0.9rem; flex: 1; margin-bottom: 1rem; line-height: 1.6; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .project-tag {
+      background: rgba(59,130,246,0.1); color: var(--accent);
+      font-size: 0.75rem; padding: 0.15rem 0.6rem; border-radius: 99px;
+      font-family: 'Courier New', monospace;
+    }
+
+    /* ââ EXPERIENCE âââââââââââââââââââââââââââââââââââââ */
+    #experience { background: var(--bg); }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 1px; background: var(--border);
+    }
+    .timeline-item { position: relative; margin-bottom: 2.5rem; }
+    .timeline-item::before {
+      content: '';
+      position: absolute; left: -2.4rem; top: 0.4rem;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--bg);
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+    }
+    .exp-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .exp-role { font-size: 1rem; font-weight: 700; }
+    .exp-company { color: var(--accent); font-size: 0.9rem; margin-bottom: 0.2rem; }
+    .exp-period {
+      font-size: 0.8rem; color: var(--muted);
+      background: var(--bg2); border: 1px solid var(--border);
+      padding: 0.2rem 0.7rem; border-radius: 99px; white-space: nowrap;
+    }
+    .exp-bullets { margin-top: 0.8rem; padding-left: 1.2rem; }
+    .exp-bullets li { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.4rem; }
+
+    /* ââ CONTACT ââââââââââââââââââââââââââââââââââââââââ */
+    #contact { background: var(--bg2); text-align: center; }
+    .contact-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 16px; padding: 3rem 2rem; max-width: 560px; margin: 0 auto;
+    }
+    .contact-card h3 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+    .contact-card p { color: var(--muted); margin-bottom: 2rem; }
+    .contact-links {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.7rem 1.4rem; border-radius: var(--radius);
+      background: var(--bg2); border: 1px solid var(--border);
+      color: var(--text); text-decoration: none; font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ââ FOOTER ââââââââââââââââââââââââââââââââââââââââ */
+    footer {
+      background: var(--bg); border-top: 1px solid var(--border);
+      padding: 1.5rem 2rem; text-align: center;
+      color: var(--muted); font-size: 0.8rem;
+    }
+    footer span { color: var(--accent); }
+
+    /* ââ FADE IN âââââââââââââââââââââââââââââââââââââââ */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* ââ RESPONSIVE ââââââââââââââââââââââââââââââââââââ */
+    @media (max-width: 700px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .nav-links { display: none; }
+      .hero-name { font-size: 2.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">&lt;Bilaal /&gt;</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:bilaal12e@gmail.com" class="btn btn-primary" style="padding:0.45rem 1.1rem; font-size:0.82rem;">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Available for work</div>
+    <h1 class="hero-name">Bilaal <span>Ali</span></h1>
+    <p class="hero-title">Computer Science Student &amp; Aspiring Developer</p>
+    <p class="hero-desc">2nd year CS student at the University of Sheffield, building things with Python, JavaScript, and SQL. Passionate about solving real problems with clean code.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <p class="section-label">About Me</p>
+        <h2 class="section-title">A bit about who I am</h2>
+        <p>I'm a 22-year-old Computer Science student at the University of Sheffield, currently in my second year. I'm passionate about building software that's practical and solves real-world problems.</p>
+        <p>Before studying CS, I worked in technical customer support at BT Group and Virgin Media O2 â which gave me a strong foundation in troubleshooting, CRM systems, and working under pressure. I bring that same problem-solving mindset to everything I build.</p>
+        <p>I'm actively looking for IT support roles, junior developer positions, and tech internships in the Sheffield and Rotherham area.</p>
+        <a href="mailto:bilaal12e@gmail.com" class="btn btn-primary" style="margin-top:1rem;">Let's Talk</a>
+      </div>
+      <div class="about-stats fade-in">
+        <div class="stat-card">
+          <span class="stat-number">2+</span>
+          <div class="stat-label">Years in tech-adjacent roles</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">7+</span>
+          <div class="stat-label">Programming languages</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">300+</span>
+          <div class="stat-label">Customers supported weekly at BT</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">2027</span>
+          <div class="stat-label">BSc graduation (University of Sheffield)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label fade-in">What I work with</p>
+    <h2 class="section-title fade-in">Skills &amp; Technologies</h2>
+    <p class="section-sub fade-in">A mix of what I've learned at university and picked up hands-on.</p>
+    <div class="skills-grid">
+      <div class="skill-card fade-in">
+        <div class="skill-card-title"><span class="icon">ð»</span> Languages</div>
+        <div class="skill-tags">
+          <span class="tag">Python</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Java</span>
+          <span class="tag">SQL</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">Ruby</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-card-title"><span class="icon">ð ï¸</span> Tools &amp; Platforms</div>
+        <div class="skill-tags">
+          <span class="tag">Git</span>
+          <span class="tag">Linux</span>
+          <span class="tag">GitHub</span>
+          <span class="tag gray">CRM Software</span>
+          <span class="tag gray">Microsoft Office</span>
+          <span class="tag gray">WMS</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-card-title"><span class="icon">ð§ </span> Concepts</div>
+        <div class="skill-tags">
+          <span class="tag gray">Data Structures</span>
+          <span class="tag gray">Algorithms</span>
+          <span class="tag gray">OOP</span>
+          <span class="tag gray">Database Design</span>
+          <span class="tag gray">REST APIs</span>
+          <span class="tag gray">Workflow Automation</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-card-title"><span class="icon">ð¤</span> Soft Skills</div>
+        <div class="skill-tags">
+          <span class="tag gray">Technical troubleshooting</span>
+          <span class="tag gray">Customer communication</span>
+          <span class="tag gray">Problem solving</span>
+          <span class="tag gray">Target-driven</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label fade-in">What I've built</p>
+    <h2 class="section-title fade-in">Projects</h2>
+    <p class="section-sub fade-in">A selection of things I've worked on. More on my GitHub.</p>
+    <div class="projects-grid">
+
+      <div class="project-card fade-in">
+        <div class="project-header">
+          <div class="project-icon">ð</div>
+          <div class="project-links">
+            <a href="#">GitHub</a>
+            <a href="#">Live</a>
+          </div>
+        </div>
+        <div class="project-name">Personal Portfolio</div>
+        <div class="project-desc">This website â a responsive, single-page portfolio built from scratch with vanilla HTML, CSS and JavaScript. Dark-mode design with smooth scroll animations and a clean layout tailored for developer job applications.</div>
+        <div class="project-tags">
+          <span class="project-tag">HTML</span>
+          <span class="project-tag">CSS</span>
+          <span class="project-tag">JavaScript</span>
+          <span class="project-tag">Responsive</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in" style="border-style: dashed; opacity: 0.5;">
+        <div class="project-header">
+          <div class="project-icon">ð§</div>
+        </div>
+        <div class="project-name">More coming soon</div>
+        <div class="project-desc">Currently building more projects â check back soon or see my GitHub for work in progress.</div>
+        <div class="project-tags">
+          <span class="project-tag">In progress</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <p class="section-label fade-in">Where I've worked</p>
+    <h2 class="section-title fade-in">Experience</h2>
+    <p class="section-sub fade-in">Hands-on roles that built my technical and problem-solving skills.</p>
+    <div class="timeline fade-in">
+
+      <div class="timeline-item">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Sales &amp; Customer Retention Advisor</div>
+            <div class="exp-company">Virgin Media O2 â Sheffield</div>
+          </div>
+          <div class="exp-period">May 2023 â Sep 2023</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Operated CRM software daily to manage accounts, log interactions, and track retention outcomes.</li>
+          <li>Increased contract renewals by 20% through data-driven retention strategies.</li>
+          <li>Escalated and resolved technical service issues, bridging customers and support teams.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Customer Service Advisor</div>
+            <div class="exp-company">BT Group â Sheffield</div>
+          </div>
+          <div class="exp-period">Jan 2023 â May 2023</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Provided first-line technical support to 300+ customers per week, diagnosing account and service issues.</li>
+          <li>Maintained CRM records and escalated complex technical faults to second-line support.</li>
+          <li>Trained in BT's internal ticketing and workflow systems within the first week.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Warehouse Operative &amp; Inventory Associate</div>
+            <div class="exp-company">NEXT â Wath upon Dearne</div>
+          </div>
+          <div class="exp-period">Jul 2024 â Nov 2024</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Used Warehouse Management System (WMS) software to track and log inventory at scale.</li>
+          <li>Maintained 100% order accuracy processing 200+ orders daily.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label fade-in" style="text-align:center;">Get in touch</p>
+    <div class="contact-card fade-in">
+      <h3>Let's work together</h3>
+      <p>I'm actively looking for IT support roles, junior developer positions, and tech internships in Sheffield and Rotherham. Drop me a message and I'll get back to you quickly.</p>
+      <div class="contact-links">
+        <a href="mailto:bilaal12e@gmail.com" class="contact-link">
+          <span>âï¸</span> bilaal12e@gmail.com
+        </a>
+        <a href="tel:+447309083910" class="contact-link">
+          <span>ð</span> 07309 083910
+        </a>
+        <a href="https://github.com" class="contact-link" target="_blank">
+          <span>ð</span> GitHub
+        </a>
+       </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Built by <span>Bilaal Ali</span> &middot; Computer Science, University of Sheffield &middot; 2026</p>
+</footer>
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--text)' : '';
+    });
+  });
+</script>
+</body>
+</html>
