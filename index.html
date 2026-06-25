@@ -425,8 +425,8 @@
         <div class="project-header">
           <div class="project-icon">ð</div>
           <div class="project-links">
-            <a href="#">GitHub</a>
-            <a href="#">Live</a>
+            <a href="https://github.com/Skillua78/portfolio" target="_blank">GitHub</a>
+            <a href="https://skillua78.github.io/portfolio" target="_blank">Live</a>
           </div>
         </div>
         <div class="project-name">Personal Portfolio</div>
@@ -524,10 +524,10 @@
         <a href="tel:+447309083910" class="contact-link">
           <span>ð</span> 07309 083910
         </a>
-        <a href="https://github.com" class="contact-link" target="_blank">
+        <a href="https://github.com/Skillua78" class="contact-link" target="_blank">
           <span>ð</span> GitHub
         </a>
-       </div>
+      </div>
     </div>
   </div>
 </section>
@@ -536,13 +536,17 @@
 <footer>
   <p>Built by <span>Bilaal Ali</span> &middot; Computer Science, University of Sheffield &middot; 2026</p>
 </footer>
+
 <script>
+  // Fade-in on scroll
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('visible'); }
     });
   }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Active nav link highlight
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-links a');
   window.addEventListener('scroll', () => {
