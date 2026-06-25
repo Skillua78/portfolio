@@ -367,7 +367,7 @@
     <p class="section-sub fade-in">A mix of what I've learned at university and picked up hands-on.</p>
     <div class="skills-grid">
       <div class="skill-card fade-in">
-        <div class="skill-card-title"><span class="icon">ð»</span> Languages</div>
+        <div class="skill-card-title"><span class="icon">&lt;/&gt;</span> Languages</div>
         <div class="skill-tags">
           <span class="tag">Python</span>
           <span class="tag">JavaScript</span>
@@ -379,7 +379,7 @@
         </div>
       </div>
       <div class="skill-card fade-in">
-        <div class="skill-card-title"><span class="icon">ð ï¸</span> Tools &amp; Platforms</div>
+        <div class="skill-card-title"><span class="icon">&#9881;</span> Tools &amp; Platforms</div>
         <div class="skill-tags">
           <span class="tag">Git</span>
           <span class="tag">Linux</span>
@@ -390,7 +390,7 @@
         </div>
       </div>
       <div class="skill-card fade-in">
-        <div class="skill-card-title"><span class="icon">ð§ </span> Concepts</div>
+        <div class="skill-card-title"><span class="icon">&#9670;</span> Concepts</div>
         <div class="skill-tags">
           <span class="tag gray">Data Structures</span>
           <span class="tag gray">Algorithms</span>
@@ -401,7 +401,7 @@
         </div>
       </div>
       <div class="skill-card fade-in">
-        <div class="skill-card-title"><span class="icon">ð¤</span> Soft Skills</div>
+        <div class="skill-card-title"><span class="icon">&#9733;</span> Soft Skills</div>
         <div class="skill-tags">
           <span class="tag gray">Technical troubleshooting</span>
           <span class="tag gray">Customer communication</span>
@@ -423,7 +423,7 @@
 
       <div class="project-card fade-in">
         <div class="project-header">
-          <div class="project-icon">ð</div>
+          <div class="project-icon">&#9776;</div>
           <div class="project-links">
             <a href="https://github.com/Skillua78/portfolio" target="_blank">GitHub</a>
             <a href="https://skillua78.github.io/portfolio" target="_blank">Live</a>
@@ -441,7 +441,7 @@
 
       <div class="project-card fade-in" style="border-style: dashed; opacity: 0.5;">
         <div class="project-header">
-          <div class="project-icon">ð§</div>
+          <div class="project-icon">&#8230;</div>
         </div>
         <div class="project-name">More coming soon</div>
         <div class="project-desc">Currently building more projects â check back soon or see my GitHub for work in progress.</div>
@@ -519,13 +519,13 @@
       <p>I'm actively looking for IT support roles, junior developer positions, and tech internships in Sheffield and Rotherham. Drop me a message and I'll get back to you quickly.</p>
       <div class="contact-links">
         <a href="mailto:bilaal12e@gmail.com" class="contact-link">
-          <span>âï¸</span> bilaal12e@gmail.com
+          <span>&#9993;</span> bilaal12e@gmail.com
         </a>
         <a href="tel:+447309083910" class="contact-link">
-          <span>ð</span> 07309 083910
+          <span>&#9742;</span> 07309 083910
         </a>
         <a href="https://github.com/Skillua78" class="contact-link" target="_blank">
-          <span>ð</span> GitHub
+          <span>&#9675;</span> GitHub
         </a>
       </div>
     </div>
@@ -554,10 +554,11 @@
     sections.forEach(s => {
       if (window.scrollY >= s.offsetTop - 100) current = s.id;
     });
-    navLinks.forEach(a => {
-      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--text)' : '';
+    navLinks.forEach(l => {
+      l.style.color = l.getAttribute('href') === `#${current}` ? 'var(--text)' : '';
     });
   });
 </script>
+
 </body>
 </html>
